@@ -235,7 +235,7 @@ export default function Home() {
                 (filter === -1 || p.cat === filter || (p.name === "FHAMNI" && filter === 1)) && (
                   <article key={p.name}>
                     <button className="card" onClick={() => A(i)}>
-                      <Preview i={i} fr={!!lang} />
+                      <Preview i={p.previewId} fr={!!lang} />
                       <div className="cardbody">
                         <small>
                           {categories[p.cat][lang]}　/　0{i + 1}
@@ -353,13 +353,13 @@ export default function Home() {
         </button>
         {chosen && (
           <>
-            <Preview i={active} fr={!!lang} />
+            <Preview i={chosen.previewId} fr={!!lang} />
             <small>
               {t("Illustrative preview", "Illustration du fonctionnement")}
             </small>
             <h2 id="case-title">{chosen.name}</h2>
             <label>{chosen.stack}</label>
-            <Trace key={active} index={active} lang={lang} />
+            <Trace key={active} index={chosen.previewId} lang={lang} />
             <p>{chosen.detail[lang]}</p>
             {chosen.repo && <a className="primary" href={git + "/" + chosen.repo}>
               GitHub <ArrowUpRight size={16} />

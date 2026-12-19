@@ -7,6 +7,7 @@ export const categories = [
 export const projects = [
   {
     name: "Campus Hub",
+    previewId: 0,
     repo: "campus_hub",
     cat: 0,
     stack: "Next.js · Django REST · PostgreSQL",
@@ -20,7 +21,23 @@ export const projects = [
     ],
   },
   {
+    "name": "FHAMNI",
+    previewId: 3,
+    "repo": null,
+    "cat": 2,
+    "stack": "Kotlin · TensorFlow Lite · MobileNetV2",
+    "desc": [
+      "Offline Arabic sign language recognition on Android.",
+      "Reconnaissance hors ligne de la langue des signes arabe sur Android."
+    ],
+    "detail": [
+      "For my final project at FSBM, I converted a MobileNetV2 model to TensorFlow Lite for inference on a smartphone. The Kotlin application recognizes 31 sign classes without sending images to a server.",
+      "Pour mon PFE à la FSBM, j’ai converti un modèle MobileNetV2 en TensorFlow Lite pour l’inférence sur smartphone. L’application Kotlin reconnaît 31 classes de signes sans envoyer les images à un serveur."
+    ]
+  },
+  {
     name: "Inception",
+    previewId: 1,
     repo: "inception",
     cat: 3,
     stack: "Docker Compose · NGINX · MariaDB",
@@ -35,6 +52,7 @@ export const projects = [
   },
   {
     name: "ft_irc",
+    previewId: 2,
     repo: "ft_irc",
     cat: 3,
     stack: "C++ · TCP/IP · epoll",
@@ -49,21 +67,8 @@ export const projects = [
   },
 
   {
-    "name": "FHAMNI",
-    "repo": null,
-    "cat": 2,
-    "stack": "Kotlin · TensorFlow Lite · MobileNetV2",
-    "desc": [
-      "Offline Arabic sign language recognition on Android.",
-      "Reconnaissance hors ligne de la langue des signes arabe sur Android."
-    ],
-    "detail": [
-      "For my final project at FSBM, I converted a MobileNetV2 model to TensorFlow Lite for inference on a smartphone. The Kotlin application recognizes 31 sign classes without sending images to a server.",
-      "Pour mon PFE à la FSBM, j’ai converti un modèle MobileNetV2 en TensorFlow Lite pour l’inférence sur smartphone. L’application Kotlin reconnaît 31 classes de signes sans envoyer les images à un serveur."
-    ]
-  },
-  {
     "name": "Vigour",
+    previewId: 4,
     "repo": null,
     "cat": 0,
     "stack": "Vue.js · Laravel",
@@ -144,7 +149,7 @@ export const timeline = [
   ],
   [
     "07 / 2023 — 2025",
-    "ISTA NTIC · Safi",
+    "NTIC · Safi",
     "Mobile application development.",
     "Développement d’applications mobiles.",
   ],

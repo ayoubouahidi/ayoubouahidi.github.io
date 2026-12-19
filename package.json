@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "postbuild": "node -e \"require('node:fs').copyFileSync('CNAME', 'out/CNAME')\"",
+    "start": "serve --no-clipboard out"
   },
   "keywords": [],
   "author": "",
@@ -22,6 +23,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "serve": "14.2.8",
     "typescript": "^7.1.2"
   },
   "private": true

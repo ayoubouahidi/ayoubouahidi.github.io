@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. For the optimized build, run `npm run build` followed by `npm start`. To reproduce the local preview, use `npm start -- -H 127.0.0.1 -p 3217`.
+Open http://localhost:3000. For the optimized static export, run `npm run build` followed by `npm start -- --listen tcp://127.0.0.1:3217`. This serves the files in `out/` directly.
 
 ## Content and architecture
 
@@ -39,8 +39,15 @@ The supplied French résumé is the source for FCES, Vigour, FHAMNI, educational
 
 Start the production server on port 3217. Run `npx playwright install chromium` then `node verify.mjs`. Set `CHROME_PATH` to use an existing Chromium executable and `TEST_URL` to check another local port. The script checks mobile, tablet and desktop overflow, filtering, dialogs, keyboard dismissal, walkthrough controls, language and theme persistence, PDF response and automated accessibility checks. Automated checks cover only part of accessibility.
 
-## Deploy on Vercel
+## Deploy on GitHub Pages
 
-After authorizing publication, import this directory as a Next.js project. Select the directory containing package.json as the root, use Node 22.x, the default Next.js preset, npm ci and npm run build. No environment variables are required. Check the preview deployment, résumé download and mail link before assigning a production domain.
+1. Open account Settings → Pages and verify `ayoubouahidi.me` with the TXT record GitHub supplies. Keep the record after verification.
+2. Open repository Settings → Pages. Choose **GitHub Actions** under Build and deployment. Confirm the custom domain is **ayoubouahidi.me**. This setting binds the domain for an Actions deployment.
+3. At the DNS provider, check the four apex A records: 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153. Point the www CNAME directly to `ayoubouahidi.github.io`. In PowerShell use `Resolve-DnsName ayoubouahidi.me -Type A` and `Resolve-DnsName www.ayoubouahidi.me -Type CNAME`.
+4. Enable **Enforce HTTPS** in the repository Pages settings once GitHub provisions the certificate. DNS propagation can take up to 24 hours.
+5. Push to main or manually run the deployment workflow on main. The build installs locked dependencies, exports the app, tests it in Chromium and uploads only the static output. A separate job publishes the tested artifact. The workflow uses built-in job permissions.
+6. Check the Actions run, visit https://ayoubouahidi.me, download the résumé and open a project. Verify that HTTP redirects to HTTPS and www redirects to the apex.
+
+See the [GitHub custom domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) and [domain verification instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages).
 
 

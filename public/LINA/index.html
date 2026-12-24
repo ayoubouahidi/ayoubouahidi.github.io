@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -12,7 +12,11 @@
     body { margin: 0; background: #faf4ec; color: #482531; font-family: Georgia, serif }
     main { min-height: 100svh; display: grid; place-items: center; padding: clamp(14px, 3vw, 48px) }
     article { width: min(1120px, 100%); border: 1px solid #bc9e8d; outline: 1px solid #dbc7ba; outline-offset: -7px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: clamp(20px, 4vw, 65px); background: #fff9f0 }
-    figure { margin: 0 }
+    figure { position: relative; margin: 0 clamp(12px, 3vw, 40px) 0 0; background: #110d16; border-radius: 48% 48% 5px 5px; overflow: hidden }
+    canvas { display: block; width: 100%; aspect-ratio: 420 / 490; touch-action: pan-y }
+    figure [hidden] { display: none }
+    figure button { position: absolute; bottom: 12px; right: 12px; border: 1px solid #775467; border-radius: 20px; background: #251723; color: #f9d5dd; padding: 8px 14px; cursor: pointer }
+    figure button:focus-visible { outline: 2px solid #ffd1df }
     svg { width: 100%; height: auto; display: block; overflow: visible }
     .salutation { font-size: clamp(25px, 3.2vw, 44px); color: #8a4355; font-style: italic; display: block; margin-bottom: .55em }
     h1 { font-size: clamp(43px, 5.4vw, 82px); font-weight: 400; line-height: 1.02; letter-spacing: -.055em; margin: 0; text-wrap: balance }
@@ -30,6 +34,8 @@
 <body>
   <main><article>
     <figure>
+      <canvas hidden role="img" aria-label="Three pink lilies drawn with shimmering points and fine lines"></canvas>
+      <button hidden type="button">Pause</button>
       <svg viewBox="0 0 420 490" role="img" aria-labelledby="flowers">
         <title id="flowers">A hand-tied bouquet of wine-red, blush and ivory flowers with a rose ribbon</title>
         <defs>
@@ -77,5 +83,6 @@
       <p class="signature">— Ayoub</p>
     </section>
   </article></main>
+  <script src="./lilies.js" defer></script>
 </body>
 </html>
